@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate - Splash TA</title>
+  
+  <!-- Metode 1: Pengalihan Otomatis Menggunakan Meta HTML -->
+  <!-- Angka 3 berarti menunggu 3 detik sebelum pindah ke ica3.html -->
+  <meta http-equiv="refresh" content="3;url=ica3.html"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    /* ── Top header bar ── */
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- Container utama dengan lebar penuh -->
+  <div class="flex-1 flex flex-col justify-between">
+ 
+    <!-- Top Bar Atas -->
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+    </div>
+ 
+    <!-- Bagian Konten Utama Splash TA -->
+    <div class="p-6 sm:p-10 flex-1 flex flex-col justify-center items-center max-w-4xl mx-auto w-full">
+      
+      <!-- Box Konten Utama Berwarna cardBg (#C9A98A) -->
+      <div class="w-full rounded-2xl border-4 border-accent p-8 sm:p-12 text-center shadow-xl flex flex-col items-center justify-center min-h-[350px]" style="background-color: #C9A98A;">
+        
+        <!-- Bar dekorasi kecil khas splash screen awal -->
+        <div class="w-16 h-1.5 bg-primary/30 rounded-full mb-8"></div>
+
+        <div class="space-grotesk text-6xl sm:text-7xl font-bold tracking-wider text-primary mb-6 select-none">
+          <span class="text-accent">[</span> TA <span class="text-accent">]</span>
+        </div>
+        
+        <div class="space-grotesk text-xl sm:text-2xl font-bold tracking-wide text-accent uppercase border-t-2 border-b-2 border-primary/20 py-3 px-6">
+          Tik Tok Affiliate
+        </div>
+
+      </div>
+ 
+    </div>
+ 
+    <!-- Footer Bawah dengan animasi pulse Sistem Sedang Memuat -->
+    <div class="p-6 border-t border-primary/20 flex items-center justify-center" style="background-color: #541A1A;">
+	</div>
+ 
+  </div>
+
+  <!-- Metode 2: Menggunakan JavaScript (Sebagai cadangan jika Meta Refresh diblokir browser) -->
+  <script>
+    setTimeout(function() {
+      window.location.href = "home.html";
+    }, 3000); // 3000 milidetik = 3 detik
+  </script>
+ 
+</body>
+</html>

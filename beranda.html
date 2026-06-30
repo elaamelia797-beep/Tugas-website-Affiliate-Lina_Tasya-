@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate – Beranda Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom-nav {
+      background-color: #F1E2D1;
+      border-top: 2px solid #810B38;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="flex-1 flex flex-col justify-between pb-20">
+ 
+    <!-- Top Bar Konsisten -->
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.location.href='login.html'" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-textLight text-primary hover:bg-white transition shadow-sm">
+          KELUAR
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Konten Utama Dashboard -->
+    <div class="p-6 sm:p-8 max-w-4xl mx-auto w-full flex flex-col gap-6">
+      
+      <!-- Judul Beranda Dasboard -->
+      <h1 class="text-2xl sm:text-3xl font-bold text-accent text-center tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+        Beranda Dasboard
+      </h1>
+
+      <!-- Ringkasan Pendapatan Affiliate -->
+      <div class="w-full bg-[#C9A98A] p-6 rounded-2xl border border-primary/10 shadow-md">
+        <h2 class="text-lg font-bold text-accent text-center mb-4" style="font-family: 'Space Grotesk', sans-serif;">
+          Ringkasan Pendapatan Affiliate
+        </h2>
+        <div class="flex flex-col gap-2 text-sm sm:text-base font-semibold text-accent/90 max-w-md mx-auto">
+          <div class="flex justify-between border-b border-primary/10 pb-1">
+            <span>Total komisi hari ini :</span>
+            <span class="text-primary">Rp 150.000</span>
+          </div>
+          <div class="flex justify-between border-b border-primary/10 pb-1">
+            <span>Total klik link affiliate :</span>
+            <span class="text-primary">1.240 Klik</span>
+          </div>
+          <div class="flex justify-between pb-1">
+            <span>Total pesanan berhasil :</span>
+            <span class="text-primary">45 Pesanan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian Daftar Produk -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-base font-bold text-primary" style="font-family: 'Space Grotesk', sans-serif;">
+          Daftar produk.
+        </h3>
+        <div class="grid grid-cols-4 gap-3 sm:gap-4">
+          <!-- Ganti 'baju_1.jpg' dst dengan path atau URL foto produk asli Anda -->
+          <a href="produk.html"> <img src="baju_1.jpg" alt="Produk 1" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+          <a href="produk.html"> <img src="baju_2.jpg" alt="Produk 2" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+          <a href="produk.html"> <img src="baju_3.jpg" alt="Produk 3" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+          <a href="produk.html"> <img src="baju_4.jpg" alt="Produk 4" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+        </div>
+      </div>
+
+      <!-- Bagian Produk Rekomendasi Affiliate -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-base font-bold text-primary" style="font-family: 'Space Grotesk', sans-serif;">
+          Produk rekomendasi affiliate.
+        </h3>
+        <div class="grid grid-cols-4 gap-3 sm:gap-4">
+          <!-- Ganti 'rekomendasi_1.jpg' dst dengan path atau URL foto produk rekomendasi Anda -->
+          <a href="produk.html"> <img src="baju_5.jpg" alt="Rekomendasi 1" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+          <a href="produk.html"> <img src="baju_6.webp" alt="Rekomendasi 2" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+          <a href="produk.html"> <img src="baju_7.jpg" alt="Rekomendasi 3" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+          <a href="produk.html"> <img src="baju_8.jpg" alt="Rekomendasi 4" class="aspect-square object-cover bg-[#C9A98A] rounded-xl border border-primary/10 shadow-sm transition transform hover:-translate-y-1"> </a>
+        </div>
+      </div>
+
+    </div>
+ 
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 py-3 px-4 shadow-lg z-50 flex justify-around items-center text-xs sm:text-sm font-bold text-accent">
+      <button class="flex flex-col items-center gap-1 text-primary">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>📦</span>
+        <span>Produk</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>📊</span>
+        <span>Analitik</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🛒</span>
+        <span>Pesanan</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+ 
+  </div>
+ 
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate – Informasi Pemesanan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom-nav {
+      background-color: #F1E2D1;
+      border-top: 2px solid #810B38;
+    }
+    input, select {
+      background-color: rgba(201, 169, 138, 0.3);
+      border: 1px solid rgba(129, 11, 56, 0.2);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #810B38;
+      background-color: rgba(201, 169, 138, 0.5);
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="flex-1 flex flex-col justify-between pb-24">
+ 
+    <!-- Top Bar Konsisten -->
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.location.href='login.html'" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-textLight text-primary hover:bg-white transition shadow-sm">
+          KELUAR
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Konten Utama Sesuai Gambar 8.jpg -->
+    <div class="p-5 sm:p-6 max-w-2xl mx-auto w-full flex flex-col gap-6">
+      
+      <!-- Tombol Kembali & Judul Halaman -->
+      <div class="flex items-center gap-4 mt-2">
+        <button onclick="window.location.href='keranjang_belanja.html'" class="w-10 h-10 flex items-center justify-center bg-accent text-textLight rounded-full hover:bg-primary transition shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5 transform rotate-180">
+            <path d="M21 12l-18 10v-20z"/>
+          </svg>
+        </button>
+        <h1 class="text-2xl font-bold text-accent tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+          Informasi pengiriman
+        </h1>
+      </div>
+
+      <!-- Bagian 1: Ringkasan Pemesanan / Form Pengiriman -->
+      <div class="flex flex-col gap-3 text-accent border-b-2 border-accent/20 pb-5">
+        <h2 class="text-base font-bold" style="font-family: 'Space Grotesk', sans-serif;">Ringkasan pemesanan</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-1 sm:gap-4 text-sm font-semibold">
+          <label>Nama penerima :</label>
+          <input type="text" id="buyerName" placeholder="Masukkan nama" class="sm:col-span-2 px-3 py-1.5 rounded-lg font-medium text-accent">
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-1 sm:gap-4 text-sm font-semibold">
+          <label>Nomor telepon :</label>
+          <input type="tel" id="buyerPhone" placeholder="Masukkan nomor HP" class="sm:col-span-2 px-3 py-1.5 rounded-lg font-medium text-accent">
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 items-start gap-1 sm:gap-4 text-sm font-semibold">
+          <label class="mt-1">Alamat lengkap :</label>
+          <input type="text" id="buyerAddress" placeholder="Nama jalan, RT/RW, Kecamatan, Kota" class="sm:col-span-2 px-3 py-1.5 rounded-lg font-medium text-accent">
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-1 sm:gap-4 text-sm font-semibold">
+          <label>Pilihan jasa pengiriman :</label>
+          <select id="shippingMethod" onchange="calculateShipping()" class="sm:col-span-2 px-3 py-1.5 rounded-lg font-medium text-accent cursor-pointer">
+            <option value="0">-- Pilih Kurir Eksbisi --</option>
+            <option value="12000">J&T Express (Regular)</option>
+            <option value="15000">JNE TREG</option>
+            <option value="10000">SiCepat Ekspres</option>
+            <option value="25000">Layanan Kilat Yes</option>
+          </select>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 items-center gap-1 sm:gap-4 text-sm font-semibold mt-1">
+          <label>Estimasi biaya pengiriman :</label>
+          <span id="shippingCost" class="sm:col-span-2 font-bold text-primary">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Bagian 2: Pilihan Metode Pembayaran Sesuai Wireframe -->
+      <div class="flex flex-col gap-3 text-accent border-b-2 border-accent/20 pb-5">
+        <h2 class="text-base font-bold" style="font-family: 'Space Grotesk', sans-serif;">Metode Pembayaran</h2>
+        
+        <div class="flex flex-col gap-2 pl-1 text-sm font-semibold">
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="radio" name="payment" value="Transfer Bank" checked class="w-4 h-4 accent-primary">
+            <span>Transfer Bank</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="radio" name="payment" value="E-Wallet" class="w-4 h-4 accent-primary">
+            <span>E-Wallet</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="radio" name="payment" value="QRIS" class="w-4 h-4 accent-primary">
+            <span>QRIS</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="radio" name="payment" value="Kartu Debit/Kredit" class="w-4 h-4 accent-primary">
+            <span>Kartu Debit/Kredit</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Bagian 3: Total Tagihan Akhir -->
+      <div class="flex justify-between items-center text-accent font-bold text-lg px-1">
+        <span>Total tagihan.</span>
+        <span id="finalTotal" class="text-primary text-xl tracking-tight">Rp 0</span>
+      </div>
+
+      <!-- Tombol Bayar Sekarang -->
+      <div class="flex justify-center mt-2">
+        <button onclick="processPayment()" class="py-2.5 px-10 bg-[#F1E2D1] text-accent font-bold text-sm rounded-lg hover:bg-white transition shadow-md border border-accent/60 tracking-wide uppercase">
+          Bayar sekarang
+        </button>
+      </div>
+
+    </div>
+ 
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 py-3 px-4 shadow-lg z-50 flex justify-around items-center text-xs sm:text-sm font-bold text-accent">
+      <button onclick="window.location.href='beranda.html'" class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button onclick="window.location.href='produk.html'" class="flex flex-col items-center gap-1 text-primary">
+        <span>📦</span>
+        <span>Produk</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>📊</span>
+        <span>Analitik</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🛒</span>
+        <span>Pesanan</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+ 
+  </div>
+
+  <!-- JavaScript Perhitungan Gabungan Kuantitas & Ekspedisi -->
+  <!-- JavaScript Perhitungan Gabungan Kuantitas & Ekspedisi -->
+  <script>
+    // Ambil data array produk dari localStorage yang sebelumnya diproses di keranjang_belanja.html
+    let cart = JSON.parse(localStorage.getItem('tiktok_cart')) || [];
+    let baseCartTotal = 0;
+
+    function formatRupiah(number) {
+      return 'Rp ' + number.toLocaleString('id-ID');
+    }
+
+    // Menghitung jumlah dasar harga semua barang yang dipesan pembeli
+    function initOrderSummary() {
+      baseCartTotal = 0;
+      cart.forEach(item => {
+        baseCartTotal += item.price * item.qty;
+      });
+      calculateShipping();
+    }
+
+    // Mengambil nilai ongkos kirim dan menjumlahkannya secara real-time ke total akhir
+    function calculateShipping() {
+      const selectElement = document.getElementById('shippingMethod');
+      const shippingCost = parseInt(selectElement.value) || 0;
+
+      // Update teks ongkir
+      document.getElementById('shippingCost').innerText = formatRupiah(shippingCost);
+
+      // Hitung akumulasi final (Harga keranjang + Ongkir)
+      const finalBill = baseCartTotal + shippingCost;
+      document.getElementById('finalTotal').innerText = formatRupiah(finalBill);
+    }
+
+    // Validasi input saat menekan tombol bayar sekarang & lempar data ke halaman konfirmasi
+    function processPayment() {
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const address = document.getElementById('buyerAddress').value.trim();
+      const shipping = document.getElementById('shippingMethod').value;
+      const selectedPayment = document.querySelector('input[name="payment"]:checked');
+
+      // 1. Validasi: Pastikan semua data sudah diisi oleh pembeli
+      if (!name || !phone || !address || shipping === "0" || !selectedPayment) {
+        alert("Mohon lengkapi semua Informasi Pengiriman, Pilihan Kurir, dan Metode Pembayaran terlebih dahulu!");
+        return;
+      }
+
+      const paymentMethod = selectedPayment.value;
+      const totalAkhir = baseCartTotal + parseInt(shipping);
+
+      // 2. Simpan data informasi pemesanan ke localStorage agar bisa dibaca halaman konfirmasi
+      const orderSummary = {
+        name: name,
+        phone: phone,
+        address: address,
+        total: totalAkhir,
+        payment: paymentMethod
+      };
+      localStorage.setItem('tiktok_latest_order', JSON.stringify(orderSummary));
+
+      // 3. Kosongkan data keranjang belanja karena pembelian sudah diproses
+      localStorage.removeItem('tiktok_cart');
+
+      // 4. Berikan info sukses lalu pindah ke halaman konfirmasi_pemesanan.html secara bersih
+      alert(`Pembayaran berhasil dilakukan menggunakan ${paymentMethod}!\nMenuju ke halaman konfirmasi...`);
+      window.location.href = 'konfirmasi_pemesanan.html';
+    }
+
+    window.onload = initOrderSummary;
+  </script>
+ 
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate – Daftar Produk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom-nav {
+      background-color: #F1E2D1;
+      border-top: 2px solid #810B38;
+    }
+    .product-card {
+      background-color: #C9A98A;
+      border: 1px solid rgba(129, 11, 56, 0.2);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="flex-1 flex flex-col justify-between pb-24">
+ 
+    <!-- Top Bar Konsisten -->
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.location.href='login.html'" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-textLight text-primary hover:bg-white transition shadow-sm">
+          KELUAR
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Konten Utama Halaman Produk -->
+    <div class="p-4 sm:p-6 max-w-2xl mx-auto w-full flex flex-col gap-4">
+      
+      <!-- Bar Pencarian dengan Tombol Kembali sesuai Wireframe -->
+      <div class="flex items-center gap-3 mt-2">
+        <button onclick="window.location.href='beranda.html'" class="w-10 h-10 flex items-center justify-center bg-accent text-textLight rounded-full hover:bg-primary transition shadow-md">
+          <!-- Ikon Panah Kembali Segitiga Sesuai Wireframe -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5 transform rotate-180">
+            <path d="M21 12l-18 10v-20z"/>
+          </svg>
+        </button>
+        <div class="relative flex-1">
+          <input 
+            type="text" 
+            id="searchInput"
+            oninput="searchProducts()"
+            placeholder="Cari produk affiliate..." 
+            class="w-full px-5 py-2.5 bg-[#F1E2D1] text-accent font-medium rounded-full border-2 border-primary/30 focus:border-primary focus:outline-none placeholder-accent/50 shadow-sm text-sm"
+          />
+          <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-accent/60">🔍</span>
+        </div>
+      </div>
+
+      <!-- Judul Halaman -->
+      <h1 class="text-2xl font-bold text-accent mt-2 tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+        Produk
+      </h1>
+
+      <!-- Container Daftar Produk -->
+      <div id="productList" class="flex flex-col gap-4">
+        
+        <!-- Produk 1 -->
+        <div class="product-card" data-name="Kemeja Flanel Premium">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_1.jpg" alt="Kemeja Flanel Premium" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Kemeja Flanel Premium</h2>
+              <p class="text-sm font-semibold text-primary">Rp 145.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">10% (Rp 14.500)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=1'" onclick="alert('Detail Kemeja Flanel Premium')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="product-card" data-name="Blouse Wanita Vintage">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_2.jpg" alt="Blouse Wanita Vintage" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Blouse Wanita Vintage</h2>
+              <p class="text-sm font-semibold text-primary">Rp 120.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">12% (Rp 14.400)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=2'" onclick="alert('Detail Blouse Wanita Vintage')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 3 -->
+        <div class="product-card" data-name="Jaket Denim Oversize">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_3.jpg" alt="Jaket Denim Oversize" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Jaket Denim Oversize</h2>
+              <p class="text-sm font-semibold text-primary">Rp 210.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">8% (Rp 16.800)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=3'" onclick="alert('Detail Jaket Denim Oversize')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 4 -->
+        <div class="product-card" data-name="Kaos Polos Cotton Combed">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_4.jpg" alt="Kaos Polos Cotton Combed" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Kaos Polos Cotton Combed</h2>
+              <p class="text-sm font-semibold text-primary">Rp 55.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">15% (Rp 8.250)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=4'" onclick="alert('Detail Kaos Polos Cotton Combed')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk Rekomendasi 1 (Baju 5) -->
+        <div class="product-card" data-name="Cardigan Rajut Outer">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_5.jpg" alt="Cardigan Rajut Outer" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Cardigan Rajut Outer</h2>
+              <p class="text-sm font-semibold text-primary">Rp 135.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">10% (Rp 13.500)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=5'" onclick="alert('Detail Cardigan Rajut Outer')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk Rekomendasi 2 (Baju 6) -->
+        <div class="product-card" data-name="Hoodie Oversize Unisex">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_6.webp" alt="Hoodie Oversize Unisex" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Hoodie Oversize Unisex</h2>
+              <p class="text-sm font-semibold text-primary">Rp 185.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">10% (Rp 18.500)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=6'" onclick="alert('Detail Hoodie Oversize Unisex')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk Rekomendasi 3 (Baju 7) -->
+        <div class="product-card" data-name="Dress Kondangan Elegan">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_7.jpg" alt="Dress Kondangan Elegan" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Dress Kondangan Elegan</h2>
+              <p class="text-sm font-semibold text-primary">Rp 250.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">12% (Rp 30.000)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=7'" onclick="alert('Detail Dress Kondangan Elegan')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk Rekomendasi 4 (Baju 8) -->
+        <div class="product-card" data-name="Celana Kulot Highwaist">
+          <div class="w-1/3 aspect-square bg-[#bda081] flex items-center justify-center border-r border-primary/20 overflow-hidden">
+            <img src="baju_8.jpg" alt="Celana Kulot Highwaist" class="w-full h-full object-cover">
+          </div>
+          <div class="w-2/3 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-bold text-base text-accent leading-snug">Celana Kulot Highwaist</h2>
+              <p class="text-sm font-semibold text-primary">Rp 99.000</p>
+              <p class="text-xs text-accent/80 font-medium">Persentase komisi: <span class="text-emerald-800 font-bold">15% (Rp 14.850)</span></p>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button onclick="window.location.href='detail_produk.html?id=8'" onclick="alert('Detail Celana Kulot Highwaist')" class="px-3 py-1 text-xs font-semibold rounded border border-accent text-accent bg-[#F1E2D1] hover:bg-white transition">
+                detail produk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- State ketika produk tidak ditemukan -->
+        <div id="noResult" class="hidden text-center py-8 text-accent/70 font-semibold">
+          Produk yang Anda cari tidak ditemukan.
+        </div>
+
+      </div>
+
+    </div>
+ 
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 py-3 px-4 shadow-lg z-50 flex justify-around items-center text-xs sm:text-sm font-bold text-accent">
+      <button onclick="window.location.href='beranda.html'" class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button onclick="window.location.href='produk.html'" class="flex flex-col items-center gap-1 text-primary">
+        <span>📦</span>
+        <span>Produk</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>📊</span>
+        <span>Analitik</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🛒</span>
+        <span>Pesanan</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+ 
+  </div>
+
+  <!-- JavaScript Fungsi Pencarian Interaktif -->
+  <script>
+    function searchProducts() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.getElementsByClassName('product-card');
+      let found = false;
+
+      for (let i = 0; i < cards.length; i++) {
+        const productName = cards[i].getAttribute('data-name').toLowerCase();
+        if (productName.includes(query)) {
+          cards[i].style.display = 'flex';
+          found = true;
+        } else {
+          cards[i].style.display = 'none';
+        }
+      }
+
+      const noResultElement = document.getElementById('noResult');
+      if (found) {
+        noResultElement.classList.add('hidden');
+      } else {
+        noResultElement.classList.remove('hidden');
+      }
+    }
+  </script>
+ 
+</body>
+</html>

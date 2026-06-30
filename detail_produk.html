@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate – Detail Produk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom-nav {
+      background-color: #F1E2D1;
+      border-top: 2px solid #810B38;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="flex-1 flex flex-col justify-between pb-24">
+ 
+    <!-- Top Bar Konsisten -->
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.location.href='login.html'" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-textLight text-primary hover:bg-white transition shadow-sm">
+          KELUAR
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Konten Utama Halaman Detail Produk Sesuai Gambar 6.jpg -->
+    <div class="p-5 sm:p-6 max-w-2xl mx-auto w-full flex flex-col gap-5">
+      
+      <!-- Tombol Kembali & Judul Sesuai Wireframe Gambar 6.jpg -->
+      <div class="flex items-center gap-4 mt-2">
+        <button onclick="window.location.href='produk.html'" class="w-10 h-10 flex items-center justify-center bg-accent text-textLight rounded-full hover:bg-primary transition shadow-md">
+          <!-- Ikon Panah Kembali Segitiga Sesuai Wireframe -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5 transform rotate-180">
+            <path d="M21 12l-18 10v-20z"/>
+          </svg>
+        </button>
+        <h1 class="text-2xl font-bold text-accent tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+          Detail Produk
+        </h1>
+      </div>
+
+      <!-- Wadah Frame Foto Besar Sesuai Wireframe -->
+      <div class="w-full bg-[#C9A98A] rounded-[2rem] border-2 border-primary/20 overflow-hidden shadow-md aspect-[4/3] flex items-center justify-center">
+        <img id="prodImage" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Detail Informasi Utama Produk Sesuai Wireframe -->
+      <div class="flex flex-col gap-2 text-accent bg-[#C9A98A]/30 p-4 rounded-2xl border border-primary/10">
+        <div class="text-base font-medium">
+          <span class="font-bold block text-primary text-sm uppercase tracking-wider mb-0.5">Nama produk :</span>
+          <span id="prodName" class="text-lg font-bold"></span>
+        </div>
+        <div class="text-base font-medium">
+          <span class="font-bold block text-primary text-sm uppercase tracking-wider mb-0.5">Harga produk :</span>
+          <span id="prodPrice" class="text-lg font-bold text-primary"></span>
+        </div>
+        <div class="text-sm font-medium leading-relaxed">
+          <span class="font-bold block text-primary text-sm uppercase tracking-wider mb-0.5">Deskripsi produk :</span>
+          <span id="prodDesc" class="text-accent/90 text-justify block"></span>
+        </div>
+      </div>
+
+      <!-- Informasi Toko Penjual Sesuai Komponen Wireframe -->
+      <div class="flex flex-col gap-2 bg-[#C9A98A]/50 p-5 rounded-2xl border border-primary/20 shadow-sm text-accent">
+        <h3 class="font-bold text-base border-b border-primary/20 pb-2 mb-1" style="font-family: 'Space Grotesk', sans-serif;">
+          Informasi toko penjual.
+        </h3>
+        
+        <div class="flex justify-between items-center text-sm font-semibold">
+          <span>Rating produk :</span>
+          <span id="prodRating" class="text-amber-800 font-bold"></span>
+        </div>
+        
+        <div class="flex justify-between items-center text-sm font-semibold">
+          <span>Persentase komisi affiliate :</span>
+          <span id="prodCommPercent" class="text-primary font-bold"></span>
+        </div>
+        
+        <div class="flex justify-between items-center text-sm font-semibold">
+          <span>Estimasi pendapatan per penjualan :</span>
+          <span id="prodCommEstimate" class="text-emerald-800 font-bold bg-emerald-100/80 px-2 py-0.5 rounded"></span>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Utama di Bagian Bawah Setelah Diperbarui -->
+      <div class="grid grid-cols-1 gap-4 mt-2">
+	<button onclick="window.location.href='keranjang_belanja.html?id=' + (new URLSearchParams(window.location.search).get('id') || '1')" class="w-full py-3 px-4 bg-[#F1E2D1] text-accent font-bold text-xs sm:text-sm rounded-xl hover:bg-white transition shadow-md border border-accent/40 tracking-wide text-center uppercase">
+  Tambah ke Keranjang
+</button>
+       </div>
+
+    </div>
+ 
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 py-3 px-4 shadow-lg z-50 flex justify-around items-center text-xs sm:text-sm font-bold text-accent">
+      <button onclick="window.location.href='beranda.html'" class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button onclick="window.location.href='produk.html'" class="flex flex-col items-center gap-1 text-primary">
+        <span>📦</span>
+        <span>Produk</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>📊</span>
+        <span>Analitik</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🛒</span>
+        <span>Pesanan</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+ 
+  </div>
+
+  <!-- JavaScript Logika Render Data 8 Produk Secara Dinamis -->
+  <script>
+    const productsData = {
+      "1": {
+        name: "Kemeja Flanel Premium",
+        price: "Rp 145.000",
+        image: "baju_1.jpg",
+        desc: "Kemeja flanel lengan panjang bermotif kotak klasik dengan potongan regular fit yang modis. Terbuat dari bahan katun wool premium tebal, sangat lembut di kulit, tidak panas, dan sangat fleksibel dipadukan dengan kaos polos untuk tampilan kasual sehari-hari Anda.",
+        rating: "5 Bintang (Ulasan Sempurna)",
+        percent: "10%",
+        estimate: "Rp 14.500"
+      },
+      "2": {
+        name: "Blouse Wanita Vintage",
+        price: "Rp 120.000",
+        image: "baju_2.jpg",
+        desc: "Blouse wanita berdesain retro korean-style dengan kerah elegan dan aksen kancing mutiara yang menawan. Berbahan crinkle airflow bertekstur lembut yang tidak perlu disetrika, memberikan impresi tampilan semi-formal yang rapi, feminin, dan berkelas.",
+        rating: "5 Bintang (Terlaris)",
+        percent: "12%",
+        estimate: "Rp 14.400"
+      },
+      "3": {
+        name: "Jaket Denim Oversize",
+        price: "Rp 210.000",
+        image: "baju_3.jpg",
+        desc: "Jaket jeans berpotongan oversize ala street-style modern dengan efek washed estetik. Menggunakan material denim tebal berbobot namun lentur saat dipakai bergerak, dilengkapi saku fungsional luar-dalam. Pilihan tepat untuk outfit andalan luar rumah.",
+        rating: "5 Bintang",
+        percent: "8%",
+        estimate: "Rp 16.800"
+      },
+      "4": {
+        name: "Kaos Polos Cotton Combed",
+        price: "Rp 55.000",
+        image: "baju_4.jpg",
+        desc: "Kaos basic esensial dengan potongan ternyaman menggunakan bahan 100% Cotton Combed 30s asli standar distro berkualitas tinggi. Memiliki jahitan rantai super rapi, serat kain sangat padat, efektif menyerap keringat, serta awet tidak mudah melar.",
+        rating: "5 Bintang",
+        percent: "15%",
+        estimate: "Rp 8.250"
+      },
+      "5": {
+        name: "Cardigan Rajut Outer",
+        price: "Rp 135.000",
+        image: "baju_5.jpg",
+        desc: "Outer rajutan premium bermotif rajut timbul (cable knit) tebal dengan paduan warna pastel estetik. Sangat hangat dipakai namun tetap breathable, memberikan nuansa santai, imut, dan stylish bagi para konten kreator hijab maupun non-hijab.",
+        rating: "5 Bintang (Rekomendasi Utama)",
+        percent: "10%",
+        estimate: "Rp 13.500"
+      },
+      "6": {
+        name: "Hoodie Oversize Unisex",
+        price: "Rp 185.000",
+        image: "baju_6.webp",
+        desc: "Hoodie kekinian bersaku depan kanguru dengan bahan cotton fleece gramasi 280 tertebal. Lapisan dalam super lembut berbulu halus, memiliki tudung kepala ganda bertali, sangat pas dipakai pria maupun wanita untuk membuat konten video mix and match yang FYP.",
+        rating: "5 Bintang",
+        percent: "10%",
+        estimate: "Rp 18.500"
+      },
+      "7": {
+        name: "Dress Kondangan Elegan",
+        price: "Rp 250.000",
+        image: "baju_7.jpg",
+        desc: "Gaun pesta elegan eksklusif berpadu bahan satin silky halus berkilau premium dengan lapisan brokat tulle bordir bunga mewah di bagian luar. Memberikan siluet anggun berpostur tinggi ideal, sangat anggun untuk dipakai ke acara pesta pernikahan ataupun wisuda.",
+        rating: "5 Bintang (Kualitas Ekspor)",
+        percent: "12%",
+        estimate: "Rp 30.000"
+      },
+      "8": {
+        name: "Celana Kulot Highwaist",
+        price: "Rp 99.000",
+        image: "baju_8.jpg",
+        desc: "Celana panjang model kulot berpotongan pinggang tinggi (highwaist) yang memberikan efek kaki jenjang seketika. Menggunakan kain semi-wool jatuh bertekstur rapi, tidak menerawang, tidak mudah kusut, serta dilengkapi karet elastis nyaman di bagian pinggang belakang.",
+        rating: "5 Bintang",
+        percent: "15%",
+        estimate: "Rp 14.850"
+      }
+    };
+
+    function loadProductDetail() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let productId = urlParams.get('id');
+      
+      if (!productId || !productsData[productId]) {
+        productId = "1"; // Default produk jika tidak diisi ID-nya
+      }
+      
+      const product = productsData[productId];
+      
+      document.getElementById('prodName').innerText = product.name;
+      document.getElementById('prodPrice').innerText = product.price;
+      document.getElementById('prodDesc').innerText = product.desc;
+      document.getElementById('prodImage').src = product.image;
+      document.getElementById('prodImage').alt = product.name;
+      document.getElementById('prodRating').innerText = product.rating;
+      document.getElementById('prodCommPercent').innerText = product.percent;
+      document.getElementById('prodCommEstimate').innerText = product.estimate;
+    }
+
+    window.onload = loadProductDetail;
+  </script>
+ 
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate – Onboarding Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    /* ── Top header bar ── */
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="flex-1 flex flex-col justify-between">
+ 
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+      <div class="flex gap-2">
+	<button onclick="window.location.href='login.html'" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-textLight text-primary hover:bg-white transition shadow-sm">
+  		MASUK
+	</button>
+      </div>
+    </div>
+ 
+    <div class="p-6 sm:p-10 flex-1 flex flex-col justify-center max-w-4xl mx-auto w-full gap-8">
+ 
+      <div class="text-center">
+        <h1 class="font-bold text-2xl sm:text-4xl text-accent tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+          Aplikasi Affiliate Dapatkan Hari Ini !!
+        </h1>
+      </div>
+ 
+      <div class="flex flex-col gap-4">
+        <p class="text-base sm:text-lg font-bold text-center text-primary tracking-wide" style="font-family: 'Space Grotesk', sans-serif;">
+          Hasilkan hari ini !!
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          
+          <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center border border-primary/10 shadow-md transition transform hover:-translate-y-1 min-h-[160px]" style="background-color: #C9A98A;">
+            <p class="text-sm sm:text-base font-semibold text-accent leading-relaxed">
+              Perkenalan program affiliate
+            </p>
+          </div>
+ 
+          <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center border border-primary/10 shadow-md transition transform hover:-translate-y-1 min-h-[160px]" style="background-color: #C9A98A;">
+            <p class="text-sm sm:text-base font-semibold text-accent leading-relaxed">
+              Cara Mendapatkan komisi dari penjualan dynamic
+            </p>
+          </div>
+ 
+          <div class="rounded-2xl p-6 flex flex-col items-center justify-center text-center border border-primary/10 shadow-md transition transform hover:-translate-y-1 min-h-[160px]" style="background-color: #C9A98A;">
+            <p class="text-sm sm:text-base font-semibold text-accent leading-relaxed">
+              Hubungkan akun Tik Tok & mulai promosi
+            </p>
+          </div>
+ 
+        </div>
+      </div>
+ 
+    </div>
+ 
+    <div class="p-6 border-t border-primary/10 flex items-center justify-between" style="background-color: #541A1A;">
+    </div>
+ 
+  </div>
+ 
+</body>
+</html>

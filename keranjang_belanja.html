@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TikTok Affiliate – Keranjang Belanja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:  '#810B38',
+            accent:   '#541A1A',
+            bg:       '#DCC3AA',
+            textLight:'#F1E2D1',
+            cardBg:   '#C9A98A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #DCC3AA;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background-color: #810B38;
+      color: #F1E2D1;
+      padding: 14px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom-nav {
+      background-color: #F1E2D1;
+      border-top: 2px solid #810B38;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="flex-1 flex flex-col justify-between pb-24">
+ 
+    <!-- Top Bar Konsisten -->
+    <div class="top-bar">
+      <div class="space-grotesk font-bold text-sm text-textLight leading-tight">
+        TIK TOK<br><span class="opacity-90">Affiliate</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.location.href='login.html'" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-textLight text-primary hover:bg-white transition shadow-sm">
+          KELUAR
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Konten Utama -->
+    <div class="p-5 sm:p-6 max-w-2xl mx-auto w-full flex flex-col gap-5">
+      
+      <!-- Tombol Kembali & Judul Keranjang Belanja -->
+      <div class="flex items-center justify-between mt-2">
+        <div class="flex items-center gap-4">
+          <button onclick="window.location.href='produk.html'" class="w-10 h-10 flex items-center justify-center bg-accent text-textLight rounded-full hover:bg-primary transition shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5 transform rotate-180">
+              <path d="M21 12l-18 10v-20z"/>
+            </svg>
+          </button>
+          <h1 class="text-2xl font-bold text-accent tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+            Keranjang belanja
+          </h1>
+        </div>
+
+        <!-- TOMBOL TAMBAH PEMBELIAN (Kembali ke produk.html tanpa hapus data) -->
+        <button onclick="window.location.href='produk.html'" class="px-3 py-2 bg-primary text-textLight text-xs font-bold rounded-xl hover:bg-accent transition shadow-md border border-primary/20 tracking-wide uppercase">
+          + Tambah Pembelian
+        </button>
+      </div>
+
+      <h2 class="text-base font-bold text-accent mt-2 -mb-2">Daftar produk yang di pilih</h2>
+
+      <!-- Wadah Daftar Item di Keranjang (Direncanakan Dinamis via JS) -->
+      <div id="cartList" class="flex flex-col border-t-2 border-b-2 border-accent/20 divide-y divide-accent/20 py-2">
+        <!-- Item produk akan di-render otomatis di sini -->
+      </div>
+
+      <!-- Total Keseluruhan -->
+      <div class="flex justify-between items-center text-accent font-bold text-lg mt-2 px-1">
+        <span>Total :</span>
+        <span id="cartTotal" class="text-primary text-xl tracking-tight">Rp 0</span>
+      </div>
+
+      <!-- Tombol Aksi Menuju Checkout -->
+      <!-- Tombol Aksi Menuju Checkout -->
+<div class="flex justify-center mt-4">
+  <button onclick="window.location.href='informasi_pemesanan.html'" class="py-2.5 px-8 bg-[#F1E2D1] text-accent font-bold text-sm rounded-lg hover:bg-white transition shadow-md border border-accent/60 tracking-wide uppercase">
+    Lanjut ke Checkout
+  </button>
+</div>
+
+    </div>
+ 
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 py-3 px-4 shadow-lg z-50 flex justify-around items-center text-xs sm:text-sm font-bold text-accent">
+      <button onclick="window.location.href='beranda.html'" class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button onclick="window.location.href='produk.html'" class="flex flex-col items-center gap-1 text-primary">
+        <span>📦</span>
+        <span>Produk</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>📊</span>
+        <span>Analitik</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>🛒</span>
+        <span>Pesanan</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition">
+        <span>👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+ 
+  </div>
+
+  <!-- JavaScript Logika Multi-Produk, Simpan Data, & Hitung Otomatis -->
+  <script>
+    // Master data produk untuk referensi detail[cite: 4]
+    const productsData = {
+      "1": { name: "Kemeja Flanel Premium", price: 145000, image: "baju_1.jpg" },
+      "2": { name: "Blouse Wanita Vintage", price: 120000, image: "baju_2.jpg" },
+      "3": { name: "Jaket Denim Oversize", price: 210000, image: "baju_3.jpg" },
+      "4": { name: "Kaos Polos Cotton Combed", price: 55000, image: "baju_4.jpg" },
+      "5": { name: "Cardigan Rajut Outer", price: 135000, image: "baju_5.jpg" },
+      "6": { name: "Hoodie Oversize Unisex", price: 185000, image: "baju_6.webp" },
+      "7": { name: "Dress Kondangan Elegan", price: 250000, image: "baju_7.jpg" },
+      "8": { name: "Celana Kulot Highwaist", price: 99000, image: "baju_8.jpg" }
+    };
+
+    // Ambil data keranjang saat ini dari localStorage, atau buat array kosong jika belum ada
+    let cart = JSON.parse(localStorage.getItem('tiktok_cart')) || [];
+
+    function formatRupiah(number) {
+      return 'Rp ' + number.toLocaleString('id-ID');
+    }
+
+    function processIncomingProduct() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let productId = urlParams.get('id');
+      
+      // Jika datang membawa parameter ID (di-klik dari halaman detail)
+      if (productId && productsData[productId]) {
+        // Cek apakah produk tersebut sudah ada di keranjang
+        let existingProduct = cart.find(item => item.id === productId);
+        
+        if (existingProduct) {
+          existingProduct.qty += 1; // Jika sudah ada, cukup tambahkan jumlahnya
+        } else {
+          // Jika belum ada, masukkan data produk baru ke list keranjang
+          cart.push({
+            id: productId,
+            name: productsData[productId].name,
+            price: productsData[productId].price,
+            image: productsData[productId].image,
+            qty: 1
+          });
+        }
+        
+        // Simpan versi terupdate ke localStorage
+        localStorage.setItem('tiktok_cart', JSON.stringify(cart));
+        
+        // Bersihkan parameter URL agar saat di-refresh jumlah tidak terus bertambah
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      
+      renderCart();
+    }
+
+    // Fungsi menampilkan daftar produk secara visual ke HTML
+    function renderCart() {
+      const cartListContainer = document.getElementById('cartList');
+      cartListContainer.innerHTML = ''; // Kosongkan container lama
+
+      if (cart.length === 0) {
+        cartListContainer.innerHTML = `
+          <div class="text-center py-8 text-accent/60 font-medium">
+            Keranjang belanja Anda masih kosong.
+          </div>`;
+        document.getElementById('cartTotal').innerText = formatRupiah(0);
+        return;
+      }
+
+      let totalKeseluruhan = 0;
+
+      cart.forEach((item, index) => {
+        totalKeseluruhan += item.price * item.qty;
+
+        // Render struktur html tiap item sesuai wireframe modifikasi
+        cartListContainer.innerHTML += `
+          <div class="flex items-center gap-4 py-4 relative group">
+            <!-- Gambar Produk -->
+            <div class="w-20 h-20 bg-cardBg rounded-2xl border border-primary/20 overflow-hidden flex-shrink-0 shadow-sm flex items-center justify-center">
+              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Detail Informasi -->
+            <div class="flex-1 flex flex-col gap-0.5 text-accent text-xs sm:text-sm font-medium">
+              <div class="pr-8">Nama produk : <span class="font-bold">${item.name}</span></div>
+              <div>Harga produk : <span class="font-bold text-primary">${formatRupiah(item.price)}</span></div>
+              
+              <!-- Pengatur Jumlah Kuantitas -->
+              <div class="flex items-center gap-2 mt-1.5">
+                <span>Jumlah :</span>
+                <div class="flex items-center bg-accent/10 rounded-lg p-0.5 border border-accent/20">
+                  <button onclick="updateQuantity(${index}, -1)" class="w-6 h-6 flex items-center justify-center bg-cardBg text-accent font-bold rounded-md hover:bg-primary hover:text-textLight transition shadow-sm">-</button>
+                  <span class="px-2.5 font-bold text-accent text-xs">${item.qty}</span>
+                  <button onclick="updateQuantity(${index}, 1)" class="w-6 h-6 flex items-center justify-center bg-cardBg text-accent font-bold rounded-md hover:bg-primary hover:text-textLight transition shadow-sm">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOMBOL HAPUS (Ikon Trash Can di bagian samping kanan produk) -->
+            <button onclick="deleteProduct(${index})" class="absolute right-1 p-2 text-accent/50 hover:text-primary transition" title="Hapus Produk">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </button>
+          </div>
+        `;
+      });
+
+      // Tampilkan total keseluruhan harga terkini
+      document.getElementById('cartTotal').innerText = formatRupiah(totalKeseluruhan);
+    }
+
+    // Fungsi mengubah kuantitas spesifik per item
+    function updateQuantity(index, amount) {
+      cart[index].qty += amount;
+      if (cart[index].qty < 1) cart[index].qty = 1; // Limit minimal 1 barang
+      
+      localStorage.setItem('tiktok_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Fungsi menghapus produk tertentu dari list keranjang
+    function deleteProduct(index) {
+      if (confirm(`Apakah Anda yakin ingin menghapus "${cart[index].name}" dari keranjang?`)) {
+        cart.splice(index, 1); // Hapus data array index tersebut
+        localStorage.setItem('tiktok_cart', JSON.stringify(cart));
+        renderCart();
+      }
+    }
+
+    window.onload = processIncomingProduct;
+  </script>
+ 
+</body>
+</html>
